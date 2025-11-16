@@ -1,3 +1,4 @@
+
 // Scroll Fade-In Animation
 const sections = document.querySelectorAll('section');
 const observer = new IntersectionObserver(entries => {
