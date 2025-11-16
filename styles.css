@@ -1,0 +1,230 @@
+/* --- Global Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+body {
+  background-color: #0E0E0F;
+  color: #F5F5F5;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+a { text-decoration: none; color: inherit; }
+
+/* --- Containers --- */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  background-color: #7A5CFF;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  display: inline-block;
+  margin-right: 16px;
+}
+.btn-primary:hover { transform: scale(1.05); }
+.btn-secondary {
+  border: 1.5px solid #7A5CFF;
+  color: #7A5CFF;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: inline-block;
+  transition: 0.3s ease;
+}
+.btn-secondary:hover { transform: scale(1.05); }
+
+/* --- Navbar --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(14, 14, 15, 0.9);
+}
+/* Navbar Logo Style */
+nav .logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 800;      /* bold but elegant */
+  color: #FFFFFF;
+  letter-spacing: 1.5px; /* subtle spacing */
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Subtle underline accent */
+nav .logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40%;
+  height: 2px;
+  background: #7A5CFF;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Hover effect */
+nav .logo:hover::after {
+  width: 100%;
+}
+
+nav ul { display: flex; list-style: none; gap: 24px; }
+nav ul li a { color: #F5F5F5; font-weight: 600; transition: 0.3s ease; }
+nav ul li a:hover { color: #7A5CFF; }
+.mobile-menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* --- Hero --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 150px 5% 100px;
+  text-align: center;
+}
+.hero-content { max-width: 700px; margin: 0 auto; }
+.hero-buttons { margin-top: 20px; }
+.hero p:first-child { font-size: 20px; color: #7A5CFF; margin-bottom: 12px; }
+.hero h1 { font-size: 60px; font-weight: 700; margin: 16px 0; line-height: 1.2; }
+.hero p:last-child { font-size: 18px; color: #A7A7A7; margin-bottom: 32px; }
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.hero::before {
+  top: -50px; left: -50px;
+  width: 200px; height: 200px;
+  background: rgba(122, 92, 255, 0.2);
+  animation: float 6s ease-in-out infinite alternate;
+}
+.hero::after {
+  bottom: -50px; right: -50px;
+  width: 250px; height: 250px;
+  background: rgba(122, 92, 255, 0.15);
+  animation: float 8s ease-in-out infinite alternate-reverse;
+}
+@keyframes float {
+  0% { transform: translateY(0px) translateX(0px); }
+  100% { transform: translateY(20px) translateX(20px); }
+}
+
+/* --- Section Titles --- */
+h2.section-title { font-size: 36px; font-weight: 700; margin-bottom: 40px; text-align: center; }
+
+/* --- Projects --- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+.project-card {
+  background-color: #1A1A1C;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid #2C2C2E;
+  transition: 0.3s ease;
+}
+.project-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(122, 92, 255, 0.3);
+  border-color: #7A5CFF;
+}
+.project-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.project-card p { font-size: 16px; color: #A7A7A7; margin-bottom: 16px; }
+.tech-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.tech-stack span { background-color: #2C2C2E; padding: 6px 12px; border-radius: 10px; font-size: 14px; }
+
+/* --- About --- */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+.about-text { flex: 1 1 400px; }
+.about-text p { color: #A7A7A7; font-size: 18px; margin-top: 16px; }
+.about img { flex: 0 0 300px; max-width: 100%; border-radius: 20px; object-fit: cover; }
+
+/* --- Skills --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 20px;
+  text-align: center;
+}
+.skill-pill {
+  background-color: #1A1A1C;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #2C2C2E;
+  transition: 0.3s ease, transform 0.3s ease;
+}
+.skill-pill:hover {
+  transform: translateY(-5px);
+  border-color: #7A5CFF;
+  box-shadow: 0 5px 20px rgba(122, 92, 255, 0.2);
+}
+
+/* --- Contact --- */
+.contact { text-align: center; }
+.contact p { color: #A7A7A7; margin-bottom: 16px; }
+.contact a { color: #7A5CFF; font-weight: 600; transition: 0.3s ease; }
+.contact a:hover { color: #fff; }
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 40px 0;
+  color: #A7A7A7;
+  font-size: 14px;
+  border-top: 1px solid #2C2C2E;
+  margin-top: 60px;
+}
+
+/* --- Responsive Breakpoints --- */
+@media(max-width:1024px){
+  .hero h1{ font-size:50px; }
+}
+@media(max-width:768px){
+  nav ul { display:none; flex-direction:column; background:rgba(14,14,15,0.95); position:absolute; top:60px; right:20px; width:200px; padding:20px; border-radius:8px; }
+  nav ul.show { display:flex; }
+  .mobile-menu-icon { display:block; }
+  .hero h1 { font-size:44px; }
+  .about { flex-direction:column; text-align:center; }
+  .about-text { text-align:center; }
+  .projects { grid-template-columns: 1fr; gap:20px; }
+  .skills-grid { grid-template-columns: repeat(auto-fit, minmax(120px,1fr)); }
+}
+@media(max-width:480px){
+  .hero h1{ font-size:36px; }
+  .hero p:last-child{ font-size:16px; }
+  .hero-buttons { display:flex; flex-direction:column; gap:12px; }
+  .btn-primary, .btn-secondary { width:100%; text-align:center; margin-right:0; }
+  .projects { gap:15px; }
+}
+
+/* --- Scroll Animations --- */
+.hidden { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+.show { opacity: 1; transform: translateY(0); }
